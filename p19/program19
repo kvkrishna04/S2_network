@@ -1,0 +1,26 @@
+#!/bin/bash
+
+read -p "Enter the first file: " file1
+read -p "Enter the second file: " file2
+
+if [[ "$file1" == "$file2" ]]; then
+    echo "Both inputs refer to the same file."
+    exit 1
+fi
+
+if [[ ! -f "$file1" || ! -f "$file2" ]]; then
+    echo "One or both files do not exist."
+    exit 1
+fi
+
+if cmp -s "$file1" "$file2"; then
+    read -p "Files are identical. Delete $file2? (y/n): " confirm
+    if [[ "$confirm" == "y" ]]; then
+        rm "$file2"
+        echo "$file2 deleted."
+    else
+        echo "Deletion cancelled."
+    fi
+else
+    echo "The files are different."
+fi

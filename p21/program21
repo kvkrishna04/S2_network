@@ -1,0 +1,19 @@
+#!/bin/bash
+
+read -p "Enter the directory path: " dir
+
+if [[ -z "$dir" ]]; then
+    echo "No directory entered."
+    exit 1
+fi
+
+if [[ ! -d "$dir" ]]; then
+    echo "Directory $dir does not exist."
+    exit 1
+fi
+
+echo "---------------------------------"
+echo "Directory listing for: $dir"
+echo "---------------------------------"
+
+ls -lh "$dir"
